@@ -1,0 +1,18 @@
+# Dependencias instaladas
+node_modules/
+
+# Archivos locales de macOS y del IDE observado
+.DS_Store
+.idea/
+
+# Caché y entornos virtuales de Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Capturas de prueba generadas por check.sh
+t_aerial.png
+t_street.png
+t_garden.png
+t_shed.png
