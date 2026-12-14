@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Recorrido 3D · Plano de distribución</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#bcd7ec;font-family:"Helvetica Neue",Arial,sans-serif;color:#1d2430;user-select:none;-webkit-user-select:none}
+  #view{position:fixed;inset:0}
+  canvas{display:block;touch-action:none}
+  .ui{position:fixed;z-index:5}
+  #title{left:16px;top:14px;background:rgba(255,255,255,.92);border-radius:10px;padding:10px 14px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+  #title small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b7482}
+  #room{font-size:18px;font-weight:700;margin-top:2px}
+  #mode{font-size:12px;color:#2f5d8a;margin-top:4px;max-width:260px}
+  #nav{right:16px;top:14px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+  #nav button{font:600 13px "Helvetica Neue",Arial,sans-serif;border:0;border-radius:8px;padding:8px 14px;background:rgba(255,255,255,.92);color:#1d2430;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);text-align:left}
+  #nav button:hover{background:#fff}
+  #nav button.on{background:#1d2430;color:#fff}
+  #nav hr{border:0;border-top:1px solid rgba(0,0,0,.15);margin:2px 0;width:100%}
+  #mini-wrap{left:16px;bottom:16px;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.2);line-height:0}
+  #help{right:16px;bottom:16px;background:rgba(255,255,255,.92);border-radius:10px;padding:10px 14px;font-size:12px;line-height:1.7;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+  #help b{display:inline-block;min-width:20px;text-align:center;background:#eef0f3;border:1px solid #cfd4db;border-radius:4px;padding:0 5px;margin-right:4px;font-size:11px}
+  #hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(29,36,48,.85);color:#fff;font-size:13px;padding:7px 14px;border-radius:20px;transition:opacity .3s;pointer-events:none;z-index:4}
+  #cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.35);z-index:4;pointer-events:none}
+  #intro{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(188,215,236,.55);backdrop-filter:blur(6px)}
+  #intro div{background:#fff;border-radius:16px;padding:30px 34px;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  #intro h1{margin:0 0 6px;font-size:24px;letter-spacing:.01em}
+  #intro p{margin:0 0 18px;color:#5b6472;font-size:14px;line-height:1.55}
+  #start{font:700 15px "Helvetica Neue",Arial,sans-serif;border:0;border-radius:10px;background:#1d2430;color:#fff;padding:12px 22px;cursor:pointer}
+  @media (max-width:700px){#help{display:none}#mini-wrap{transform:scale(.8);transform-origin:left bottom}}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="cross"></div>
+<div id="title" class="ui"><small>Estás en</small><div id="room">Exterior</div><div id="mode"></div></div>
+<div id="nav" class="ui">
+  <button id="go-porche">Porche · entrada</button>
+  <button id="go-comedor">Comedor y cocina</button>
+  <button id="go-d1">Dormitorio 1</button>
+  <button id="go-d2">Dormitorio 2</button>
+  <button id="go-bano">Baño</button>
+  <button id="go-great">Great room</button>
+  <hr>
+  <button id="btn-aerial">Vista aérea (V)</button>
+</div>
+<div id="mini-wrap" class="ui"><canvas id="mini" width="230" height="112"></canvas></div>
+<div id="help" class="ui">
+  <b>W</b><b>A</b><b>S</b><b>D</b> moverse &nbsp; <b>⇧</b> correr<br>
+  Ratón: mirar (clic para capturar, o arrastra)<br>
+  <b>←</b><b>→</b> girar &nbsp; <b>R</b> quitar/poner techos &nbsp; <b>V</b> vista aérea
+</div>
+<div id="hint">Clic en la imagen para mirar con el ratón · Esc libera el cursor</div>
+<div id="intro"><div>
+  <h1>Recorrido 3D</h1>
+  <p>Modelo a escala del plano: dormitorios, comedor-cocina, baño, great room y porche. Camina por dentro y por fuera, atraviesa las puertas y asómate a las ventanas.</p>
+  <button id="start">Entrar y caminar</button>
+</div></div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
