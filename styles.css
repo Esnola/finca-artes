@@ -355,7 +355,7 @@ summary span {
 
 .contact__details dt { color: var(--color-paper); }
 .contact__details dd { overflow-wrap: anywhere; font-weight: 500; }
-.contact__pending { margin: var(--space-lg) 0 0; font-size: 0.9375rem; }
+.contact__details dd a, .contact__details dd a:active { color: var(--color-paper); }
 .footer__inner p { margin: 0; font-size: 0.9375rem; }
 
 @media (max-width: 62rem) {

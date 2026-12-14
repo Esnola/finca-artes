@@ -32,7 +32,7 @@
           <p class="hero__intro">404 m² frente a la Fuente de las Cruces.</p>
           <p>Una finca cerrada, con cuatro construcciones legalizadas, para fines de semana y vacaciones.</p>
           <div class="hero__offer">
-            <p class="price">Precio de venta <strong data-fill="precio">[precio]</strong></p>
+            <p class="price">Precio de venta <strong>35.000 €</strong></p>
             <a class="button" href="#contacto">Información y visitas</a>
           </div>
         </div>
@@ -186,10 +186,9 @@
         <div class="contact__details">
           <!-- Sustituir los marcadores por datos reales antes de publicar el anuncio. -->
           <dl>
-            <div><dt>Teléfono</dt><dd data-fill="telefono">[teléfono]</dd></div>
-            <div><dt>Correo electrónico</dt><dd data-fill="correo">[correo electrónico]</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34618287914">618 287 914</a></dd></div>
+            <div><dt>Correo electrónico</dt><dd><a class="js-mail" data-u="alonse" data-d="moc.liamg" href="#contacto">Mostrar correo</a><noscript>Activa JavaScript para ver el correo.</noscript></dd></div>
           </dl>
-          <p class="contact__pending">Contacto pendiente de completar. Aún no se pueden solicitar visitas desde esta web.</p>
         </div>
       </div>
     </section>
@@ -201,5 +200,13 @@
       <a href="#inicio">Volver al inicio</a>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('.js-mail').forEach(function (a) {
+      var r = function (t) { return t.split('').reverse().join(''); };
+      var m = r(a.dataset.u) + String.fromCharCode(64) + r(a.dataset.d);
+      a.href = 'mailto:' + m;
+      a.textContent = m;
+    });
+  </script>
 </body>
 </html>
