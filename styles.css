@@ -405,3 +405,12 @@ summary span {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Recorridos 3D */
+.button--tour { margin-left: var(--space-sm); background: transparent; color: var(--color-ink); border: 1px solid var(--color-ink); }
+.button--tour:hover { background: var(--color-ink); color: var(--color-paper); }
+.tours__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-xl); }
+.tour h3 { margin-block: var(--space-md) var(--space-xs); }
+.tour p { margin-block: 0 var(--space-md); }
+.tour__image { display: block; border: 2px solid var(--color-accent); }
+.tour__image img { display: block; width: 100%; height: auto; }

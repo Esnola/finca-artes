@@ -18,6 +18,7 @@
       <a class="wordmark" href="#inicio">Finca Artes</a>
       <nav aria-label="Navegación principal">
         <a href="#ficha">La finca</a>
+        <a href="#recorridos">Recorridos 3D</a>
         <a href="#galeria">Imágenes</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -34,6 +35,7 @@
           <div class="hero__offer">
             <p class="price">Precio de venta <strong>35.000 €</strong></p>
             <a class="button" href="#contacto">Información y visitas</a>
+            <a class="button button--tour" href="#recorridos">Recorrer en 3D</a>
           </div>
         </div>
         <figure class="hero__image">
@@ -95,6 +97,31 @@
             <dd class="building-detail">Para aperos y utensilios de jardinería.</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <section class="tours section container" id="recorridos" aria-labelledby="titulo-recorridos">
+      <div class="section-heading">
+        <h2 id="titulo-recorridos">Recorridos 3D</h2>
+        <p>Camina por la finca como si estuvieras allí (teclas WASD y ratón, o con el dedo en el móvil). Son recreaciones orientativas, no fotografías.</p>
+      </div>
+      <div class="tours__grid">
+        <article class="tour">
+          <a class="tour__image" href="recorrido_externo.html" aria-label="Abrir el recorrido 3D exterior">
+            <img src="imagenes/s_ext.png" width="1400" height="800" loading="lazy" decoding="async" alt="Recreación 3D del exterior de la finca.">
+          </a>
+          <h3>Recorrido exterior</h3>
+          <p>Parcela, muro perimetral, portón, cobertizo y aseo exterior, con vista aérea y minimapa.</p>
+          <a class="button" href="recorrido_externo.html">Abrir recorrido exterior</a>
+        </article>
+        <article class="tour">
+          <a class="tour__image" href="recorrido_interno.html" aria-label="Abrir el recorrido 3D interior">
+            <img src="imagenes/s_dining.png" width="1400" height="800" loading="lazy" decoding="async" alt="Recreación 3D de la cocina-comedor.">
+          </a>
+          <h3>Recorrido interior</h3>
+          <p>Cocina-comedor, dos habitaciones y aseo de la construcción vividera.</p>
+          <a class="button" href="recorrido_interno.html">Abrir recorrido interior</a>
+        </article>
       </div>
     </section>
 
