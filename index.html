@@ -351,6 +351,19 @@
             </div>
         </div>
     </section>
+    <section class="map section container" id="ubicacion" aria-labelledby="titulo-ubicacion">
+        <div class="section-heading">
+            <h2 id="titulo-ubicacion">Ubicación</h2>
+            <p>Sego Breas, Ribeira (A Coruña), frente a la Fuente de las Cruces.</p>
+        </div>
+        <div class="map__frame" id="map-frame">
+            <div class="map__placeholder">
+                <p>El mapa lo sirve Google y, al cargarlo, Google puede instalar sus cookies.</p>
+                <button type="button" class="button" id="map-load">Cargar mapa</button>
+                <a href="https://maps.app.goo.gl/3sfMWVFLDceddwX78" target="_blank" rel="noopener">Abrir en Google Maps</a>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer class="footer">
@@ -370,7 +383,7 @@
     });
 </script>
 <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
-    <p>Esta web no usa cookies de publicidad ni de seguimiento. Solo se guarda en tu navegador que has cerrado este aviso.</p>
+    <p>Esta web no usa cookies de publicidad ni de seguimiento. Solo se guarda en tu navegador que has cerrado este aviso. El mapa de Google solo se carga si lo pides.</p>
     <button type="button" class="cookie-banner__btn" id="cookie-ok">Aceptar</button>
 </div>
 <script>
@@ -383,6 +396,19 @@
             b.hidden = true;
         });
     })();
+</script>
+<script>
+    document.getElementById('map-load').addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://maps.google.com/maps?q=42.581105,-9.006869&z=16&output=embed';
+        f.title = 'Mapa de Google con la ubicación de la finca';
+        f.loading = 'lazy';
+        f.referrerPolicy = 'no-referrer-when-downgrade';
+        f.setAttribute('allowfullscreen', '');
+        var c = document.getElementById('map-frame');
+        c.innerHTML = '';
+        c.appendChild(f);
+    });
 </script>
 </body>
 </html>

@@ -523,3 +523,25 @@ summary span {
 }
 .cookie-banner__btn:hover { filter: brightness(1.1); }
 .cookie-banner__btn:focus-visible { outline: 2px solid var(--color-accent-ink); outline-offset: 2px; }
+
+/* Mapa de ubicación (se carga solo al pulsar) */
+.map__frame {
+    aspect-ratio: 16 / 9;
+    min-height: 18rem;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+}
+.map__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.map__placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    text-align: center;
+    color: var(--color-muted);
+}
+.map__placeholder p { margin: 0; max-width: 40ch; }
+.map__placeholder a { color: var(--color-accent); }
