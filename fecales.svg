@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-labelledby="t d">
+    <!-- Tubo -->
+    <path d="M18 42 H92 a16 16 0 0 1 16 16 V78" fill="none" stroke="#6b7c86" stroke-width="18" stroke-linecap="round"/>
+    <path d="M18 42 H92 a16 16 0 0 1 16 16 V78" fill="none" stroke="#d98b1a" stroke-width="8" stroke-linecap="round"/>
+    <rect x="96" y="74" width="24" height="14" rx="4" fill="#d98b1a"/>
+
+    <!-- Gotas -->
+    <g fill="#d98b1a">
+        <path d="M108 98 q7 10 7 14 a7 7 0 0 1 -14 0 q0 -4 7 -14 z"/>
+        <path d="M108 124 q5 7 5 10 a5 5 0 0 1 -10 0 q0 -3 5 -10 z" opacity="0.8"/>
+    </g>
+
+    <!-- Pozo -->
+    <path d="M52 150 H168 V196 a10 10 0 0 1 -10 10 H62 a10 10 0 0 1 -10 -10 Z" fill="#d98b1a" stroke="#d98b1a" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="110" cy="150" rx="58" ry="16" fill="#d98b1a" stroke="#4f6470" stroke-width="4"/>
+    <ellipse cx="110" cy="150" rx="42" ry="10" fill="#2f5d70"/>
+    <ellipse cx="110" cy="152" rx="32" ry="6" fill="#d98b1a" opacity="0.85"/>
+
+    <!-- Ladrillos -->
+    <g stroke="#4f6470" stroke-width="2" opacity="0.55">
+        <line x1="52" y1="170" x2="168" y2="170"/>
+        <line x1="52" y1="185" x2="168" y2="185"/>
+        <line x1="90" y1="154" x2="90" y2="170"/>
+        <line x1="130" y1="154" x2="130" y2="170"/>
+        <line x1="70" y1="170" x2="70" y2="185"/>
+        <line x1="110" y1="170" x2="110" y2="185"/>
+        <line x1="150" y1="170" x2="150" y2="185"/>
+        <line x1="90" y1="185" x2="90" y2="200"/>
+        <line x1="130" y1="185" x2="130" y2="200"/>
+    </g>
+</svg>
