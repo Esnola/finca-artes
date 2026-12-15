@@ -1,5 +1,28 @@
 /* Finca Artes: se conserva la identidad editorial del índice original.
    Papel cálido, tipos serif, reglas finas y fotografía del archivo. */
+/* Fuentes locales (subconjunto latino, licencia OFL) */
+@font-face {
+    font-family: "Spectral";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/spectral-400.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Spectral";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("fonts/spectral-500.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Zilla Slab";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/zillaslab-700.woff2") format("woff2");
+}
+
 :root {
     color-scheme: light;
     --color-paper: oklch(94% 0.011 92);
@@ -467,3 +490,36 @@ summary span {
     font-weight: 600;
     font-size: 1.125rem;
 }
+
+/* Aviso de cookies */
+.cookie-banner {
+    position: fixed;
+    inset: auto var(--gutter) var(--space-md) var(--gutter);
+    z-index: 50;
+    max-width: 44rem;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-ink);
+    color: var(--color-accent-ink);
+    border-radius: 4px;
+    box-shadow: 0 6px 24px oklch(17% 0.012 60 / 0.25);
+    font-size: 0.95rem;
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-banner p { margin: 0; flex: 1 1 18rem; }
+.cookie-banner__btn {
+    font: inherit;
+    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+    border: 0;
+    border-radius: 3px;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    cursor: pointer;
+}
+.cookie-banner__btn:hover { filter: brightness(1.1); }
+.cookie-banner__btn:focus-visible { outline: 2px solid var(--color-accent-ink); outline-offset: 2px; }

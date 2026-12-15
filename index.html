@@ -7,10 +7,7 @@
           content="Finca en venta de 404 m² en Sego Breas (Ribeira, A Coruña), frente a la Fuente de las Cruces. Consulta sus construcciones, servicios, imágenes y planos.">
     <meta name="theme-color" content="#f1eee6">
     <title>Finca Artes · Finca en venta en Sego Breas, Ribeira</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500&family=Zilla+Slab:wght@700&display=swap"
-          rel="stylesheet">
+    <link rel="preload" href="fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -371,6 +368,21 @@
         a.href = 'mailto:' + m;
         a.textContent = m;
     });
+</script>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Esta web no usa cookies de publicidad ni de seguimiento. Solo se guarda en tu navegador que has cerrado este aviso.</p>
+    <button type="button" class="cookie-banner__btn" id="cookie-ok">Aceptar</button>
+</div>
+<script>
+    (function () {
+        var b = document.getElementById('cookie-banner');
+        try { if (localStorage.getItem('aviso-cookies') === 'ok') return; } catch (e) {}
+        b.hidden = false;
+        document.getElementById('cookie-ok').addEventListener('click', function () {
+            try { localStorage.setItem('aviso-cookies', 'ok'); } catch (e) {}
+            b.hidden = true;
+        });
+    })();
 </script>
 </body>
 </html>
