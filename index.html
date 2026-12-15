@@ -346,17 +346,14 @@
 <section class="seccion-precio">
     <p class="price">Precio de venta <strong>35.000 €</strong></p>
 </section>
-    <section class="map section container" id="ubicacion" aria-labelledby="titulo-ubicacion">
-        <div class="section-heading">
-            <h2 id="titulo-ubicacion">Ubicación</h2>
-            <p>Sego Breas, Ribeira (A Coruña), frente a la Fuente de las Cruces.</p>
+    <section class="map-section" id="ubicacion" aria-label="Mapa de ubicación de la finca">
+        <div class="container">
+            <div class="map__frame" id="map-frame">
+                <iframe src="https://maps.google.com/maps?q=42.581105,-9.006869&amp;t=h&amp;z=18&amp;output=embed"
+                        title="Mapa satélite de Google con la ubicación de la finca" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
         </div>
-        <div class="map__frame" id="map-frame">
-            <iframe src="https://maps.google.com/maps?q=42.581105,-9.006869&amp;t=h&amp;z=18&amp;output=embed"
-                    title="Mapa satélite de Google con la ubicación de la finca" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-        <p class="map__link"><a href="https://maps.app.goo.gl/3sfMWVFLDceddwX78" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
     </section>
     <section class="contact section" id="contacto" aria-labelledby="titulo-contacto">
         <div class="container contact__inner">
@@ -400,22 +397,30 @@
         a.textContent = m;
     });
 </script>
-<div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" hidden>
-    <div class="cookie-banner__body">
-        <p class="cookie-banner__title" id="cookie-title">Cookies en esta web</p>
-        <p id="cookie-text">Esta web no usa cookies propias de publicidad ni de seguimiento. Solo el mapa de ubicación, que es de Google, puede instalar cookies de terceros. Si las rechazas, el mapa se oculta y queda el enlace para abrirlo en Google Maps.</p>
-        <details class="cookie-banner__more">
-            <summary>Más información</summary>
-            <ul>
-                <li><strong>Necesarias:</strong> se guarda en tu navegador (localStorage) tu elección sobre este aviso. No caduca hasta que borres los datos del navegador.</li>
-                <li><strong>Terceros, Google Maps:</strong> al cargar el mapa, Google puede instalar cookies propias. Consulta la <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">política de cookies de Google</a>.</li>
-                <li>Puedes cambiar tu elección cuando quieras desde «Configurar cookies», al pie de la página.</li>
-            </ul>
-        </details>
-    </div>
-    <div class="cookie-banner__actions">
-        <button type="button" class="cookie-banner__btn cookie-banner__btn--ghost" id="cookie-no">Rechazar</button>
-        <button type="button" class="cookie-banner__btn" id="cookie-ok">Aceptar</button>
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-text" hidden>
+    <div class="container cookie-banner__inner">
+        <div class="cookie-banner__main">
+            <svg class="cookie-banner__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Zm-3.5 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm6 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-7 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
+            <div>
+                <p class="cookie-banner__title" id="cookie-title">Tu privacidad</p>
+                <p class="cookie-banner__text" id="cookie-text">Esta web no usa cookies de publicidad ni de seguimiento. El mapa de ubicación es de Google y puede instalar sus propias cookies. Puedes aceptarlas, rechazarlas o elegir. <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">Política de cookies de Google</a>.</p>
+            </div>
+        </div>
+        <div class="cookie-banner__prefs" id="cookie-prefs-panel" hidden>
+            <label class="cookie-opt">
+                <span><strong>Necesarias</strong><small>Guardan tu elección sobre este aviso en el navegador.</small></span>
+                <input type="checkbox" checked disabled><i aria-hidden="true"></i>
+            </label>
+            <label class="cookie-opt">
+                <span><strong>Mapa de Google</strong><small>Muestra el mapa satélite con la ubicación. Google puede instalar cookies.</small></span>
+                <input type="checkbox" id="cookie-map" checked><i aria-hidden="true"></i>
+            </label>
+        </div>
+        <div class="cookie-banner__actions">
+            <button type="button" class="cookie-btn cookie-btn--link" id="cookie-config" aria-expanded="false" aria-controls="cookie-prefs-panel">Configurar</button>
+            <button type="button" class="cookie-btn cookie-btn--ghost" id="cookie-no">Rechazar</button>
+            <button type="button" class="cookie-btn" id="cookie-ok">Aceptar todas</button>
+        </div>
     </div>
 </div>
 <script>
@@ -423,15 +428,36 @@
         var KEY = 'aviso-cookies';
         var b = document.getElementById('cookie-banner');
         var frame = document.getElementById('map-frame');
+        var section = document.getElementById('ubicacion');
         var mapHTML = frame.innerHTML;
-        function loadMap() { if (!frame.querySelector('iframe')) frame.innerHTML = mapHTML; frame.classList.remove('is-off'); }
-        function unloadMap() { frame.innerHTML = ''; frame.classList.add('is-off'); }
-        function show() { b.hidden = false; document.getElementById('cookie-ok').focus({ preventScroll: true }); }
+        var panel = document.getElementById('cookie-prefs-panel');
+        var cfg = document.getElementById('cookie-config');
+        var mapBox = document.getElementById('cookie-map');
+        function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+        function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+        function loadMap() { if (!frame.querySelector('iframe')) frame.innerHTML = mapHTML; section.hidden = false; }
+        function unloadMap() { frame.innerHTML = ''; section.hidden = true; }
+        function show() {
+            mapBox.checked = get() !== 'rechazadas';
+            b.hidden = false;
+        }
         function choose(v) {
             set(v);
             b.hidden = true;
+            panel.hidden = true;
+            cfg.setAttribute('aria-expanded', 'false');
+            cfg.textContent = 'Configurar';
             if (v === 'aceptadas') loadMap(); else unloadMap();
         }
+        cfg.addEventListener('click', function () {
+            if (panel.hidden) {
+                panel.hidden = false;
+                cfg.setAttribute('aria-expanded', 'true');
+                cfg.textContent = 'Guardar selección';
+            } else {
+                choose(mapBox.checked ? 'aceptadas' : 'rechazadas');
+            }
+        });
         document.getElementById('cookie-ok').addEventListener('click', function () { choose('aceptadas'); });
         document.getElementById('cookie-no').addEventListener('click', function () { choose('rechazadas'); });
         document.getElementById('cookie-prefs').addEventListener('click', function (e) { e.preventDefault(); show(); });
