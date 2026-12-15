@@ -258,12 +258,27 @@ dd { margin: 0; }
   flex-wrap: wrap;
   gap: var(--space-xs) var(--space-lg);
   margin: var(--space-sm) 0 0;
-  padding-left: 1.1rem;
-  list-style-type: square;
+  padding-left: 0;
+  list-style: none;
 }
 
-.service-list li { padding-right: var(--space-sm); }
-.service-list li::marker { color: var(--color-accent); }
+.service-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-right: var(--space-sm);
+}
+
+.service-icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .buildings {
   background: var(--color-paper-2);
