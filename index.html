@@ -352,12 +352,11 @@
             <p>Sego Breas, Ribeira (A Coruña), frente a la Fuente de las Cruces.</p>
         </div>
         <div class="map__frame" id="map-frame">
-            <div class="map__placeholder">
-                <p>El mapa es de Google y puede instalar sus propias cookies. Se muestra si aceptas las cookies o si lo cargas aquí.</p>
-                <button type="button" class="button" id="map-load">Ver mapa</button>
-                <a href="https://maps.app.goo.gl/3sfMWVFLDceddwX78" target="_blank" rel="noopener">Abrir en Google Maps</a>
-            </div>
+            <iframe src="https://maps.google.com/maps?q=42.581105,-9.006869&amp;t=h&amp;z=18&amp;output=embed"
+                    title="Mapa satélite de Google con la ubicación de la finca" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
+        <p class="map__link"><a href="https://maps.app.goo.gl/3sfMWVFLDceddwX78" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
     </section>
     <section class="contact section" id="contacto" aria-labelledby="titulo-contacto">
         <div class="container contact__inner">
@@ -404,7 +403,7 @@
 <div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" hidden>
     <div class="cookie-banner__body">
         <p class="cookie-banner__title" id="cookie-title">Cookies en esta web</p>
-        <p id="cookie-text">Esta web no usa cookies propias de publicidad ni de seguimiento. Solo el mapa de ubicación, que es de Google, puede instalar cookies de terceros. Si las aceptas, el mapa se muestra directamente; si las rechazas, puedes verlo igualmente cuando lo pidas.</p>
+        <p id="cookie-text">Esta web no usa cookies propias de publicidad ni de seguimiento. Solo el mapa de ubicación, que es de Google, puede instalar cookies de terceros. Si las rechazas, el mapa se oculta y queda el enlace para abrirlo en Google Maps.</p>
         <details class="cookie-banner__more">
             <summary>Más información</summary>
             <ul>
@@ -424,42 +423,21 @@
         var KEY = 'aviso-cookies';
         var b = document.getElementById('cookie-banner');
         var frame = document.getElementById('map-frame');
-        var placeholder = frame.innerHTML;
-        function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-        function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-        function loadMap() {
-            if (frame.querySelector('iframe')) return;
-            var f = document.createElement('iframe');
-            f.src = 'https://maps.google.com/maps?q=42.581105,-9.006869&z=16&output=embed';
-            f.title = 'Mapa de Google con la ubicación de la finca';
-            f.loading = 'lazy';
-            f.referrerPolicy = 'no-referrer-when-downgrade';
-            f.setAttribute('allowfullscreen', '');
-            frame.innerHTML = '';
-            frame.appendChild(f);
-        }
-        function unloadMap() {
-            if (!frame.querySelector('iframe')) return;
-            frame.innerHTML = placeholder;
-            bindMapButton();
-        }
-        function bindMapButton() {
-            var btn = document.getElementById('map-load');
-            if (btn) btn.addEventListener('click', loadMap);
-        }
+        var mapHTML = frame.innerHTML;
+        function loadMap() { if (!frame.querySelector('iframe')) frame.innerHTML = mapHTML; frame.classList.remove('is-off'); }
+        function unloadMap() { frame.innerHTML = ''; frame.classList.add('is-off'); }
         function show() { b.hidden = false; document.getElementById('cookie-ok').focus({ preventScroll: true }); }
         function choose(v) {
             set(v);
             b.hidden = true;
             if (v === 'aceptadas') loadMap(); else unloadMap();
         }
-        bindMapButton();
         document.getElementById('cookie-ok').addEventListener('click', function () { choose('aceptadas'); });
         document.getElementById('cookie-no').addEventListener('click', function () { choose('rechazadas'); });
         document.getElementById('cookie-prefs').addEventListener('click', function (e) { e.preventDefault(); show(); });
         var v = get();
-        if (v === 'aceptadas') loadMap();
-        else if (v !== 'rechazadas') b.hidden = false;
+        if (v === 'rechazadas') unloadMap();
+        else if (v !== 'aceptadas') b.hidden = false;
     })();
 </script>
 </body>
