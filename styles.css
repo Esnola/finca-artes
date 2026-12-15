@@ -414,3 +414,14 @@ summary span {
 .tour p { margin-block: 0 var(--space-md); }
 .tour__image { display: block; border: 2px solid var(--color-accent); }
 .tour__image img { display: block; width: 100%; height: auto; }
+
+.notice {
+  margin-top: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
