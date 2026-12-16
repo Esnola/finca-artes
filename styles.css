@@ -504,6 +504,21 @@ summary span {
     .notice { padding: var(--space-md) var(--space-lg); }
 }
 
+.section-heading > div { min-width: 0; }
+.section-heading .tours-note {
+    display: block;
+    max-width: 58ch;
+    margin-bottom: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-paper-2);
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+
 /* Aviso de cookies */
 .cookie-banner {
     position: fixed;
